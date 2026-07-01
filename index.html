@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>필메이트 PillMate — 내 약 궁합 체커</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>💊</text></svg>" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <main class="container">
+    <header>
+      <h1><span class="pill-emoji">💊</span> 필메이트 <span class="brand-en">PillMate</span></h1>
+      <p class="subtitle">내 약 상호작용 파트너 · 함께 먹는 약의 궁합을 확인해요</p>
+    </header>
+
+    <section class="card">
+      <h2>1. 약물 선택 <span class="hint">(2개 이상)</span></h2>
+      <div class="search-box">
+        <input id="search-input" type="text" placeholder="🔍 약 이름·상품명 검색 (예: 이지엔6, 타이레놀)" autocomplete="off" />
+        <button id="search-clear" type="button" class="search-clear" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div id="drug-list" class="drug-list"><!-- JS가 체크박스를 채웁니다 --></div>
+      <p id="list-hint" class="list-hint"></p>
+      <p id="no-match" class="no-match" hidden>검색 결과가 없습니다.</p>
+
+      <div id="chips" class="chips"></div>
+
+      <div class="actions">
+        <button id="check-btn" type="button">상호작용 확인</button>
+        <button id="reset-btn" type="button" class="secondary">초기화</button>
+        <span id="selected-count" class="selected-count">선택: 0개</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 결과</h2>
+      <div id="summary" class="summary-area"></div>
+      <div id="results" class="results">
+        <p class="placeholder">약물을 선택하고 <b>상호작용 확인</b>을 눌러주세요.</p>
+      </div>
+    </section>
+
+    <footer class="disclaimer">
+      <p>⚠️ <b>주의:</b> 이 도구는 <b>교육용 데모</b>이며 실제 의학적 판단·처방을 대신하지 않습니다.
+      실제 복약은 반드시 <b>의사·약사와 상담</b>하세요.</p>
+      <p class="source-note">
+        📌 <b>데이터 기준:</b> 여기 실린 약물·상호작용 정보는 학습 목적으로 선별한 <b>대표 예시</b>이며,
+        실제 시판되는 모든 약과 상호작용을 포함하지 않습니다. 정확한 정보는
+        식품의약품안전처 의약품안전사용서비스(DUR)·의약품통합정보시스템(의약품안전나라) 등
+        공식 출처를 확인하세요.
+      </p>
+    </footer>
+  </main>
+
+  <script src="data.js?v=4"></script>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

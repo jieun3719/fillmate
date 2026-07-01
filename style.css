@@ -1,0 +1,344 @@
+:root {
+  --ink: #3a2b4d;
+  --muted: #8a7d9c;
+  --grad-primary: linear-gradient(135deg, #ff5fa2 0%, #b06ab3 50%, #6a7bf7 100%);
+  --grad-primary-hover: linear-gradient(135deg, #ff4f97 0%, #a659ac 50%, #5a6df5 100%);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --high: #e5326b;
+  --high-bg: rgba(229, 50, 107, 0.10);
+  --moderate: #e0850c;
+  --moderate-bg: rgba(224, 133, 12, 0.10);
+  --low: #12a074;
+  --low-bg: rgba(18, 160, 116, 0.10);
+  --shadow: 0 14px 40px rgba(120, 80, 160, 0.16);
+  --shadow-sm: 0 4px 16px rgba(120, 80, 160, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Pretendard Variable", -apple-system, "Malgun Gothic",
+    system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 15% 8%, #ffdcec 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, #ffe6d2 0%, transparent 38%),
+    radial-gradient(circle at 75% 88%, #d7e6ff 0%, transparent 45%),
+    linear-gradient(160deg, #f3e2fb 0%, #ece0fa 42%, #dde8fd 100%);
+  background-attachment: fixed;
+}
+
+/* 배경 장식 블롭 (유리 캡슐 느낌) */
+.bg-blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.5;
+}
+.blob-1 { width: 320px; height: 320px; top: -60px; left: -50px;
+  background: radial-gradient(circle at 30% 30%, #ff8fc4, #ff5fa2); }
+.blob-2 { width: 280px; height: 280px; top: 30%; right: -70px;
+  background: radial-gradient(circle at 30% 30%, #8f9dff, #6a7bf7); }
+.blob-3 { width: 300px; height: 300px; bottom: -80px; left: 20%;
+  background: radial-gradient(circle at 30% 30%, #c78fff, #a56cf5); }
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 56px;
+  position: relative;
+}
+
+header { text-align: center; margin-bottom: 28px; }
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pill-emoji {
+  -webkit-text-fill-color: initial;
+  filter: drop-shadow(0 3px 6px rgba(180, 100, 200, 0.4));
+}
+.brand-en {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  margin-left: 4px;
+  color: #b06ab3;
+  -webkit-text-fill-color: #b06ab3; /* 부모의 그라데이션 클립에서 제외 */
+}
+.subtitle { color: var(--muted); margin: 0; font-size: 0.98rem; }
+
+/* 글래스 카드 */
+.card {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+h2 { font-size: 1.2rem; font-weight: 700; margin: 0 0 16px; }
+.hint { font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+
+/* 검색창 */
+.search-box { position: relative; margin-bottom: 16px; }
+#search-input {
+  width: 100%;
+  font-size: 0.98rem;
+  font-family: inherit;
+  padding: 14px 42px 14px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-strong);
+  color: var(--ink);
+  outline: none;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+#search-input::placeholder { color: #a99fb8; }
+#search-input:focus {
+  border-color: #c88fe0;
+  box-shadow: 0 0 0 4px rgba(200, 143, 224, 0.22);
+}
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: rgba(160, 120, 190, 0.18);
+  color: #7a5f92;
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-size: 0.8rem;
+  line-height: 1;
+  display: none;
+  border: none;
+  cursor: pointer;
+}
+.search-clear:hover { background: rgba(160, 120, 190, 0.32); }
+.search-box.has-text .search-clear { display: block; }
+
+.list-hint { color: var(--muted); font-size: 0.82rem; margin: 14px 0 0; }
+.no-match { color: var(--muted); margin: 14px 0 0; }
+
+/* 약물 목록 */
+.drug-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 12px;
+}
+
+.drug-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.drug-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  background: rgba(255, 255, 255, 0.72);
+}
+.drug-item input {
+  width: 18px; height: 18px;
+  accent-color: #b06ab3;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.drug-item.checked {
+  border-color: transparent;
+  background: linear-gradient(135deg, rgba(255, 95, 162, 0.16), rgba(106, 123, 247, 0.16));
+  box-shadow: 0 0 0 1.5px rgba(176, 106, 179, 0.5), var(--shadow-sm);
+}
+.drug-item .d-name { font-weight: 700; }
+.drug-item .d-alias { display: block; font-size: 0.72rem; color: #b0568f; font-weight: 600; }
+.drug-item .d-cat { display: block; font-size: 0.72rem; color: var(--muted); }
+
+.combo-tag {
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #b06ab3, #6a7bf7);
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+/* 액션 */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--grad-primary);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(160, 90, 200, 0.32);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+button:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(160, 90, 200, 0.42); }
+button:active { transform: translateY(0); }
+button.secondary {
+  background: var(--glass-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--glass-border);
+}
+button.secondary:hover { background: #fff; }
+
+.selected-count { margin-left: auto; color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+
+/* 선택 칩 */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; min-height: 26px; }
+.chips-empty { color: var(--muted); font-size: 0.88rem; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, rgba(255, 95, 162, 0.16), rgba(106, 123, 247, 0.16));
+  border: 1px solid rgba(176, 106, 179, 0.35);
+  color: #7a4f93;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 9px 6px 14px;
+  border-radius: 999px;
+}
+.chip-x {
+  background: rgba(176, 106, 179, 0.25);
+  color: #6a4a82;
+  width: 19px; height: 19px;
+  padding: 0;
+  font-size: 0.7rem;
+  border-radius: 999px;
+  line-height: 1;
+  box-shadow: none;
+}
+.chip-x:hover { background: rgba(176, 106, 179, 0.45); transform: none; }
+
+/* 요약 배너 */
+.summary-area { margin-bottom: 16px; }
+.summary-banner { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sum-item {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.sum-item.high     { background: linear-gradient(135deg, #ff5f8f, #e5326b); }
+.sum-item.moderate { background: linear-gradient(135deg, #ffb24d, #e0850c); }
+.sum-item.low      { background: linear-gradient(135deg, #35c99a, #12a074); }
+.sum-total { margin-left: auto; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.summary-ok {
+  font-weight: 700;
+  color: var(--low);
+  background: var(--low-bg);
+  border: 1px solid rgba(18, 160, 116, 0.4);
+  border-radius: 999px;
+  padding: 7px 16px;
+  display: inline-block;
+}
+
+/* 결과 */
+.results { min-height: 40px; }
+.placeholder { color: var(--muted); margin: 0; }
+
+.result-pair {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-left-width: 5px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.5);
+}
+.result-pair.high     { border-left-color: var(--high);     background: var(--high-bg); }
+.result-pair.moderate { border-left-color: var(--moderate); background: var(--moderate-bg); }
+.result-pair.low      { border-left-color: var(--low);      background: var(--low-bg); }
+
+.result-pair .pair-title { font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #fff;
+}
+.badge.high     { background: linear-gradient(135deg, #ff5f8f, #e5326b); }
+.badge.moderate { background: linear-gradient(135deg, #ffb24d, #e0850c); }
+.badge.low      { background: linear-gradient(135deg, #35c99a, #12a074); }
+
+.result-pair .source { margin: 5px 0 0; font-size: 0.82rem; color: var(--muted); }
+.result-pair .summary { font-weight: 700; margin: 7px 0 2px; }
+.result-pair .detail  { margin: 0 0 6px; color: #4b3f5c; font-size: 0.92rem; }
+.result-pair .action  { margin: 0; font-size: 0.88rem; color: var(--ink); font-weight: 700; }
+
+.result-ok {
+  border: 1px solid rgba(18, 160, 116, 0.4);
+  background: var(--low-bg);
+  border-radius: 16px;
+  padding: 16px;
+  color: #0d7a58;
+  font-weight: 700;
+}
+
+.error-msg { color: var(--high); font-weight: 700; margin: 0; }
+
+/* 면책 */
+.disclaimer {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: left;
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.disclaimer p { margin: 0 0 8px; }
+.disclaimer p:last-child { margin-bottom: 0; }
+.disclaimer .source-note {
+  font-size: 0.78rem;
+  border-top: 1px dashed rgba(176, 106, 179, 0.35);
+  padding-top: 8px;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.6rem; }
+  .card { padding: 18px; border-radius: 22px; }
+  .drug-list { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+}

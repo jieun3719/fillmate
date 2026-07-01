@@ -1,0 +1,10 @@
+# OMC runtime state (operational artifacts)
+.omc/
+
+# Editor / tool history
+.Rhistory
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
